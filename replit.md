@@ -23,11 +23,13 @@ A full-stack authentication demo with three independent apps sharing a common ba
 - Vite proxies /api requests to backend on port 3000
 - React app with Login and Dashboard pages
 
-### Mobile App
-- Run separately with `cd mobile-app && npx expo start`
-- React Native with Expo
+### Mobile App (port 8080)
+- Workflow: "Mobile App Preview" runs Expo web with a reverse proxy
+- `start-web.js` proxies /api to backend and everything else to Expo web (port 19006)
+- React Native with Expo, rendered in web mode for Replit preview
 - Uses React Navigation for screen routing
 - Stores token with AsyncStorage
+- Also supports `react-native-web` for browser rendering
 
 ## Dependencies
 

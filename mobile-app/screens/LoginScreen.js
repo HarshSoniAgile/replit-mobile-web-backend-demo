@@ -23,10 +23,11 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// IMPORTANT: Change this to your backend server URL
-// For local development: http://localhost:3000
-// For Expo on physical device: use your computer's local IP
-const API_URL = 'http://localhost:3000';
+// Determine the backend API URL based on the platform.
+// On web (Replit preview), we use relative URLs because the
+// web proxy server forwards /api requests to the backend.
+// On native devices, use localhost or your computer's local IP.
+const API_URL = Platform.OS === 'web' ? '' : 'http://localhost:3000';
 
 export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
@@ -126,10 +127,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     width: '100%',
     maxWidth: 400,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)',
     elevation: 3
   },
   title: {
