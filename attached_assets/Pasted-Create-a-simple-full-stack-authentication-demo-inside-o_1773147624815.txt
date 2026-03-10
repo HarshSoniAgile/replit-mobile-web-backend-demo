@@ -1,0 +1,172 @@
+Create a simple full-stack authentication demo inside one project with the following structure:
+
+project-root
+mobile-app
+web-app
+backend
+
+Use the following technologies:
+
+Backend
+Node.js
+Express
+JWT authentication
+bcrypt
+CORS enabled
+Body-parser
+
+Web App
+React
+Simple login page
+
+Mobile App
+React Native using Expo
+
+---
+
+BACKEND REQUIREMENTS
+
+Create an Express server.
+
+Install dependencies:
+express
+cors
+jsonwebtoken
+bcryptjs
+
+Create a simple in-memory demo user:
+
+email: [admin@test.com](mailto:admin@test.com)
+password: 123456
+
+Hash the password using bcrypt.
+
+Create API endpoint:
+
+POST /api/auth/login
+
+Request body:
+
+{
+"email": "[admin@test.com](mailto:admin@test.com)",
+"password": "123456"
+}
+
+If credentials are correct:
+Return JWT token.
+
+Response:
+
+{
+"success": true,
+"token": "jwt_token_here",
+"user": {
+"email": "[admin@test.com](mailto:admin@test.com)",
+"role": "admin"
+}
+}
+
+If invalid:
+Return error message.
+
+Enable CORS for all origins.
+
+Server runs on:
+
+http://localhost:5000
+
+---
+
+WEB ADMIN PANEL
+
+Create a simple React app with:
+
+Login Page
+
+Fields:
+Email
+Password
+Login Button
+
+On login button click:
+
+Call API:
+
+POST http://localhost:5000/api/auth/login
+
+If success:
+Store token in localStorage.
+
+Redirect to Dashboard.
+
+Dashboard page should show:
+
+"Admin Dashboard"
+and display logged in email.
+
+---
+
+MOBILE APP
+
+Create React Native app using Expo.
+
+Screens:
+
+Login Screen
+Dashboard Screen
+
+Login screen fields:
+
+Email
+Password
+Login Button
+
+Call backend API:
+
+POST http://localhost:5000/api/auth/login
+
+If success:
+Store token using AsyncStorage.
+
+Navigate to Dashboard.
+
+Dashboard screen shows:
+
+"Mobile App Dashboard"
+Logged in email.
+
+---
+
+PROJECT STRUCTURE
+
+/project-root
+
+/backend
+server.js
+
+/web-app
+src
+Login.jsx
+Dashboard.jsx
+App.js
+
+/mobile-app
+App.js
+screens
+LoginScreen.js
+DashboardScreen.js
+
+---
+
+UI
+
+Keep UI minimal and clean.
+
+Center login form.
+Simple button and inputs.
+
+---
+
+Add comments in code explaining how login works.
+
+Make sure all three apps run independently.
